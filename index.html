@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrasco WEB — Criação de Websites Profissionais</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo-carrasco-web.jpg">
+    <!-- Tailwind CSS CDN para estilização moderna e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones visuais -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* ===== Hero Centelha Digital — Cyberglow / Neon Noir ===== */
+        .carbon-bg {
+            background-color: #05050a;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 9px),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 9px),
+                radial-gradient(circle at 65% 50%, rgba(34,211,238,0.10), transparent 60%);
+        }
+
+        @keyframes core-pulse {
+            0%, 100% { box-shadow: 0 0 40px 10px rgba(255,255,255,0.55), 0 0 90px 30px rgba(34,211,238,0.35); }
+            50%      { box-shadow: 0 0 60px 18px rgba(255,255,255,0.85), 0 0 130px 45px rgba(250,204,21,0.35); }
+        }
+        .core-glow { animation: core-pulse 2.8s ease-in-out infinite; }
+
+        @keyframes shockwave {
+            0%   { transform: scale(0.6); opacity: 0.55; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        .shockwave-ring { animation: shockwave 3.2s ease-out infinite; }
+
+        @keyframes bolt-flicker {
+            0%, 100% { opacity: 0.85; }
+            45%      { opacity: 1; }
+            50%      { opacity: 0.25; }
+            55%      { opacity: 1; }
+        }
+        .bolt { animation: bolt-flicker 2.6s ease-in-out infinite; filter: drop-shadow(0 0 6px currentColor); }
+
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-8px); }
+        }
+        .float-badge { animation: float-badge 4.5s ease-in-out infinite; }
+
+        .neon-icon { filter: drop-shadow(0 0 5px rgba(34,211,238,0.85)); }
+
+        /* Botão com brilho neon carregando no hover */
+        @keyframes btn-charge {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(52,211,153,0.55), 0 0 18px 3px rgba(52,211,153,0.5), 0 0 40px 10px rgba(34,211,238,0.3); }
+            50%      { box-shadow: 0 0 0 2px rgba(52,211,153,0.9),  0 0 28px 8px rgba(52,211,153,0.8), 0 0 60px 18px rgba(250,204,21,0.45); }
+        }
+        .btn-neon { transition: transform .2s ease; }
+        .btn-neon:hover, .btn-neon:focus-visible {
+            animation: btn-charge 1.1s ease-in-out infinite;
+            transform: translateY(-1px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .core-glow, .shockwave-ring, .bolt, .float-badge, .btn-neon:hover, .btn-neon:focus-visible {
+                animation: none !important;
+            }
+        }
+
+        /* Borda Eletrizante para Cards */
+        .electric-card {
+            position: relative;
+            border-radius: 1.5rem;
+            background: #0f172a;
+            z-index: 1;
+        }
+        .electric-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(90deg, #0e7490, #155e75, #000000, #0e7490);
+            background-size: 300% 300%;
+            border-radius: 1.6rem;
+            z-index: -1;
+            animation: electricBorder 4s linear infinite;
+        }
+        @keyframes electricBorder {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .electric-card::before { animation: none !important; }
+        }
+    </style>
+</head>
+<body class="carbon-bg text-slate-100 font-sans antialiased">
+
+    <!-- CAMADA AMBIENTE DE RAIOS (fundo fixo em toda a página) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-20">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <path class="bolt" style="color:#22d3ee;" d="M60,20 L140,90 L100,140 L190,170 L150,230" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#facc15; animation-delay:.5s;" d="M1380,60 L1290,130 L1330,180 L1240,210 L1270,270" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#22d3ee; animation-delay:1s;" d="M40,480 L120,440 L100,390 L180,410 L160,360" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#facc15; animation-delay:1.4s;" d="M1400,520 L1310,480 L1340,430 L1250,450 L1280,400" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#22d3ee; animation-delay:1.8s;" d="M100,780 L180,730 L150,690 L230,670 L210,620" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#facc15; animation-delay:2.2s;" d="M1340,820 L1260,770 L1290,730 L1210,710 L1230,660" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#22d3ee; animation-delay:.7s;" d="M700,10 L740,60 L700,90 L750,120" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="bolt" style="color:#facc15; animation-delay:1.6s;" d="M720,850 L760,800 L720,770 L770,740" fill="none" stroke="#facc15" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </div>
+
+    <!-- CANVASES DAS MARGENS LATERAIS -->
+    <canvas id="ray-left" class="fixed top-0 left-0 h-full w-20 pointer-events-none z-50 opacity-80"></canvas>
+    <canvas id="ray-right" class="fixed top-0 right-0 h-full w-20 pointer-events-none z-50 opacity-80"></canvas>
+
+    <!-- CANVAS DO FUNDO INTERNO DA PÁGINA -->
+    <canvas id="ray-bg" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-20 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <a href="https://carrascoweb.com.br" target="_blank" rel="noopener" class="flex items-center gap-2 text-white font-extrabold text-lg tracking-tight">
+                <img src="assets/logo-carrasco-web.jpg" alt="Logotipo Carrasco WEB" class="w-9 h-9 rounded-full">
+                Carrasco<span class="text-emerald-400">WEB</span>
+            </a>
+            <a href="https://wa.me/5511991799318?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20criar%20meu%20site." target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                Falar Agora
+            </a>
+        </div>
+    </nav>
+
+    <!-- NAVEGAÇÃO LATERAL RÁPIDA -->
+    <nav aria-label="Navegação rápida por seções" class="hidden lg:flex flex-col gap-4 fixed right-6 top-12 -translate-y-12 z-30">
+        <a href="#inicio" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Início</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#diferenciais" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Diferenciais</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#servicos" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Serviços</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#como-funciona" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Como Funciona</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#sobre" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Sobre</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#depoimentos" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Depoimentos</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#garantia" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Garantia</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#investimento" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Investimento</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+        <a href="#contato" class="group flex items-center justify-end gap-3">
+            <span class="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium px-2 py-1 rounded-md whitespace-nowrap">Contato</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-600 group-hover:bg-emerald-400 transition-colors"></span>
+        </a>
+    </nav>
+
+    <!-- HERO SECTION (Cabeçalho de Impacto) — A Centelha Digital -->
+    <header id="inicio" class="relative overflow-hidden carbon-bg pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <!-- Texto principal -->
+                <div class="text-center lg:text-left">
+                    <span class="text-emerald-400 font-semibold text-sm tracking-wide uppercase bg-emerald-950/60 border border-emerald-800 px-3 py-1 rounded-full">
+                        Sua Empresa no Topo
+                    </span>
+                    <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                        Seu Negócio Ativado na <span class="text-cyan-400">Velocidade do Raio</span>: Websites Profissionais de Alta Conversão.
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl text-slate-300">
+                        Desenvolvo websites de alta conversão para comércios locais e prestadores de serviços. Design moderno, rápido e otimizado para o Google.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <!-- ATENÇÃO: Substitua o número abaixo pelo seu WhatsApp -->
+                        <a href="https://wa.me/5511991799318?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20criar%20meu%20site." target="_blank" class="btn-neon inline-flex items-center justify-center px-6 py-3.5 border border-transparent text-base font-medium rounded-lg text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-500/20 transition-all">
+                            <i data-lucide="message-square" class="w-5 h-5 mr-2"></i>
+                            Solicitar Orçamento Grátis
+                        </a>
+                        <a href="#servicos" class="btn-neon inline-flex items-center justify-center px-6 py-3.5 border border-slate-700 text-base font-medium rounded-lg text-slate-200 bg-slate-800/50 hover:bg-slate-800 transition-all">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Centelha Digital: núcleo do site atingido por raios ciano/amarelo -->
+                <div class="relative mx-auto w-full max-w-md aspect-square hidden sm:block" aria-hidden="true">
+                    <!-- ondas de choque -->
+                    <span class="shockwave-ring absolute inset-0 m-auto w-24 h-24 rounded-full border border-cyan-300/40"></span>
+                    <span class="shockwave-ring absolute inset-0 m-auto w-24 h-24 rounded-full border border-yellow-200/30" style="animation-delay: 1.1s;"></span>
+                    <span class="shockwave-ring absolute inset-0 m-auto w-24 h-24 rounded-full border border-white/30" style="animation-delay: 2.1s;"></span>
+
+                    <!-- raios elétricos -->
+                    <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full">
+                        <defs>
+                            <linearGradient id="boltCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee" />
+                                <stop offset="100%" stop-color="#67e8f9" />
+                            </linearGradient>
+                            <linearGradient id="boltYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#facc15" />
+                                <stop offset="100%" stop-color="#fde68a" />
+                            </linearGradient>
+                        </defs>
+                        <path class="bolt text-cyan-400" style="color:#22d3ee;" d="M20,60 L92,108 L68,148 L152,168 L128,206 L200,200" fill="none" stroke="url(#boltCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="bolt text-yellow-300" style="color:#facc15; animation-delay:.4s;" d="M382,48 L302,98 L332,140 L248,158 L272,198 L200,200" fill="none" stroke="url(#boltYellow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="bolt text-cyan-400" style="color:#22d3ee; animation-delay:.8s;" d="M28,344 L102,300 L78,258 L162,240 L138,206 L200,200" fill="none" stroke="url(#boltCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="bolt text-yellow-300" style="color:#facc15; animation-delay:1.2s;" d="M372,362 L298,312 L322,270 L238,250 L218,208 L200,200" fill="none" stroke="url(#boltYellow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+
+                    <!-- núcleo navegador web -->
+                    <div class="core-glow absolute inset-0 m-auto w-16 h-16 rounded-full bg-white flex items-center justify-center">
+                        <i data-lucide="app-window" class="w-8 h-8 text-slate-900"></i>
+                    </div>
+
+                    <!-- ícones flutuantes: comércio e prestador de serviços -->
+                    <div class="float-badge absolute top-4 left-2 sm:left-6 w-12 h-12 rounded-full bg-slate-950/80 border border-cyan-400/40 flex items-center justify-center">
+                        <i data-lucide="store" class="neon-icon w-5 h-5 text-cyan-300"></i>
+                    </div>
+                    <div class="float-badge absolute bottom-6 right-2 sm:right-8 w-12 h-12 rounded-full bg-slate-950/80 border border-yellow-300/40 flex items-center justify-center" style="animation-delay: 1.5s;">
+                        <i data-lucide="wrench" class="neon-icon w-5 h-5 text-yellow-200" style="filter: drop-shadow(0 0 5px rgba(250,204,21,0.85));"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DIFERENCIAIS / BENEFÍCIOS -->
+    <section id="diferenciais" class="py-16 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">100% Adaptado para Celular</h3>
+                    <p class="text-slate-400">Mais de 80% das buscas vêm do celular. Seu site funcionará perfeitamente em qualquer tela.</p>
+                </div>
+                <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Pronto para o Google (SEO)</h3>
+                    <p class="text-slate-400">Estruturação focada em ajudar sua empresa a ser encontrada por clientes da sua região.</p>
+                </div>
+                <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ultra Rápido & Seguro</h3>
+                    <p class="text-slate-400">Carregamento instantâneo para não perder clientes por lentidão, com certificado SSL incluso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white sm:text-4xl">Soluções sob medida para o seu negócio</h2>
+                <p class="mt-4 text-slate-400">Desenvolvo a estrutura ideal para o tipo de empresa que você possui.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Comércio Local -->
+                <div class="bg-slate-800/20 border border-slate-800 rounded-2xl p-8 hover:border-emerald-500/50 transition-all">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="store" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Para Comércios & Lojas</h3>
+                    <ul class="space-y-3 text-slate-300 mb-8">
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Vitrine digital de produtos/catálogo</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Localização integrada com Google Maps</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Botão direto de pedido via WhatsApp</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Horários de funcionamento e informações úteis</li>
+                    </ul>
+                    <a href="https://wa.me/5511991799318?text=Quero%20um%20site%20para%20meu%20comércio" target="_blank" class="block text-center py-3 px-4 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold rounded-lg transition-all">
+                        Quero um site para meu comércio
+                    </a>
+                </div>
+
+                <!-- Prestadores de Serviços -->
+                <div class="bg-slate-800/20 border border-slate-800 rounded-2xl p-8 hover:border-emerald-500/50 transition-all">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Para Prestadores de Serviços</h3>
+                    <ul class="space-y-3 text-slate-300 mb-8">
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Apresentação profissional dos seus serviços</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Formulário ou botão de agendamento</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Galeria de trabalhos realizados (Antes/Depois)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-400 mr-3"></i> Depoimentos e avaliações de clientes</li>
+                    </ul>
+                    <a href="https://wa.me/5511991799318?text=Quero%20um%20site%20para%20prestação%20de%20serviços" target="_blank" class="block text-center py-3 px-4 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold rounded-lg transition-all">
+                        Quero um site para meu serviço
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA / TRANSPARÊNCIA NO PROCESSO -->
+    <section id="como-funciona" class="py-20 border-t border-slate-800 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white sm:text-4xl">Como funciona o processo</h2>
+                <p class="mt-4 text-slate-400">Um passo a passo simples e transparente, sem surpresas do início ao fim.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="relative p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4 font-bold text-lg">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Alinhamento & Briefing</h3>
+                    <p class="text-slate-400 text-sm">Entendemos seu negócio, objetivos e o que você espera do site.</p>
+                    <i data-lucide="arrow-right" class="hidden lg:block absolute top-12 -right-5 -translate-y-12 w-5 h-5 text-slate-700"></i>
+                </div>
+                <div class="relative p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4 font-bold text-lg">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Design & Estrutura</h3>
+                    <p class="text-slate-400 text-sm">Criação do layout e da estrutura do site com base no briefing.</p>
+                    <i data-lucide="arrow-right" class="hidden lg:block absolute top-12 -right-5 -translate-y-12 w-5 h-5 text-slate-700"></i>
+                </div>
+                <div class="relative p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4 font-bold text-lg">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Aprovação & Ajustes</h3>
+                    <p class="text-slate-400 text-sm">Você revisa o layout e solicita os ajustes necessários.</p>
+                    <i data-lucide="arrow-right" class="hidden lg:block absolute top-12 -right-5 -translate-y-12 w-5 h-5 text-slate-700"></i>
+                </div>
+                <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4 font-bold text-lg">
+                        4
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Publicação & Entrega</h3>
+                    <p class="text-slate-400 text-sm">Seu site vai ao ar e é entregue pronto para receber clientes.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex items-center justify-center gap-3 text-center bg-emerald-950/40 border border-emerald-800/60 rounded-xl py-4 px-6 max-w-xl mx-auto">
+                <i data-lucide="clock" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <p class="text-emerald-200 font-medium">Seu site pronto em até <span class="font-bold text-white">7 dias úteis</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM ESTÁ POR TRÁS DO PROJETO -->
+    <section id="sobre" class="py-20 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white sm:text-4xl">Quem está por trás do seu projeto</h2>
+                <p class="mt-4 text-slate-400">Você não contrata só um site, contrata alguém que acompanha seu projeto do início ao fim.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-10 bg-slate-800/40 border border-slate-800 rounded-2xl p-8 sm:p-10">
+                <button type="button" onclick="openLightbox('assets/guilherme-carrasco.jpeg')" class="shrink-0 group relative cursor-zoom-in" aria-label="Ampliar foto de Guilherme Carrasco">
+                    <img src="assets/guilherme-carrasco.jpeg"
+                         alt="Foto de Guilherme Carrasco, responsável pela Carrasco WEB"
+                         class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-emerald-500/30 group-hover:border-emerald-500/60 transition-colors">
+                    <span class="absolute inset-0 rounded-full bg-black/0 group-hover:bg-black/20 flex items-center justify-center transition-colors">
+                        <i data-lucide="zoom-in" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </span>
+                </button>
+                <div class="text-center sm:text-left">
+                    <h3 class="text-2xl font-bold text-white">Guilherme Carrasco</h3>
+                    <p class="text-emerald-400 font-medium mb-4">Fundador da Carrasco WEB</p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Desenvolvedor especializado em criar sites rápidos e de alta conversão para comércios locais e prestadores de serviços.
+                        Cuido pessoalmente de cada projeto, do primeiro contato até a publicação, para garantir um site que realmente gera resultado para o seu negócio.
+                    </p>
+                    <a href="https://carrascoweb.com.br" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        carrascoweb.com.br
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFÓLIO / DEPOIMENTOS -->
+    <section id="depoimentos" class="py-20 border-t border-slate-800 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white sm:text-4xl">Sites que já entreguei</h2>
+                <p class="mt-4 text-slate-400">Confira um exemplo real de projeto desenvolvido e o que os clientes têm a dizer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Card do site (mockup navegador) -->
+                <div class="bg-slate-800/40 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+                    <div class="flex items-center gap-2 bg-slate-950 px-4 py-3 border-b border-slate-800">
+                        <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
+                        <span class="ml-3 text-xs text-slate-400 truncate">bodyfitgym01.netlify.app</span>
+                    </div>
+                    <div class="aspect-video w-full">
+                        <iframe src="https://bodyfitgym01.netlify.app" title="Prévia do site BodyFit Gym" class="w-full h-full border-0" loading="lazy"></iframe>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-1">BodyFit Gym</h3>
+                        <p class="text-slate-400 text-sm mb-4">Site institucional para academia, com apresentação de planos e estrutura pensada para conversão.</p>
+                        <a href="https://bodyfitgym01.netlify.app" target="_blank" rel="noopener" class="mt-auto inline-flex items-center justify-center gap-2 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold rounded-lg transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            Visitar site
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Depoimento -->
+                <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8 flex flex-col justify-center">
+                    <div class="flex gap-1 text-emerald-400 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <!-- ATENÇÃO: Substitua pelo depoimento real do cliente -->
+                    <p class="text-lg text-slate-200 italic mb-6">
+                        "O site ficou exatamente como eu queria: profissional, rápido e fácil de usar. Depois que publicamos, aumentou o número de contatos pelo WhatsApp."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Cliente BodyFit Gym</p>
+                            <p class="text-sm text-slate-400">Academia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GARANTIA E REDUÇÃO DE RISCO -->
+    <section id="garantia" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white sm:text-4xl">Garantia e Redução de Risco</h2>
+                <p class="mt-4 text-slate-400">Você faz o investimento com segurança, sem surpresas e sem ficar na mão depois.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 bg-slate-800/40 border border-slate-800 rounded-2xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Garantia de Satisfação</h3>
+                    <p class="text-slate-300">
+                        Aprovação em 2 etapas: só finalizamos o projeto quando você aprovar o layout. Você acompanha o processo e pede os ajustes necessários antes da entrega final.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-slate-800/40 border border-slate-800 rounded-2xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="life-buoy" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Suporte Pós-Entrega</h3>
+                    <p class="text-slate-300">
+                        Você não fica desamparado depois que o site vai ao ar. Inclui 30 dias de suporte grátis pós-lançamento para ajustes e dúvidas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE INVESTIMENTO -->
+    <section id="investimento" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-12">
+                <span class="text-emerald-400 font-semibold text-sm tracking-wide uppercase bg-emerald-950/60 border border-emerald-800 px-3 py-1 rounded-full">
+                    Transparência Total
+                </span>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">
+                    Investimento Único e Acessível
+                </h2>
+                <p class="mt-3 text-slate-400">
+                    Sem mensalidades escondidas. Um site completo para fazer sua empresa vender mais.
+                </p>
+            </div>
+
+            <!-- INTRODUÇÃO: SITE COMO ATIVO -->
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <p class="text-lg text-slate-200 leading-relaxed">
+                    O intuito ao desenvolver um website para seu negócio, é dar a ele muito mais credibilidade, profissionalidade e autenticidade.
+                </p>
+                <p class="mt-4 text-slate-400 leading-relaxed">
+                    Muitos veem o gasto com o site como custo, mas pelo contrário ele é um <span class="text-emerald-400 font-semibold">ativo digital de vendas que trabalha 24/7</span>.
+                </p>
+            </div>
+
+            <!-- O QUE VOCÊ GANHA -->
+            <div class="mb-20">
+                <h3 class="text-2xl font-bold text-white text-center mb-8">O que você ganha com um site próprio</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Presença e Domínio do Próprio Território</h4>
+                        <p class="text-slate-400 text-sm">Redes sociais são terrenos alugados. O site é a casa própria da empresa, onde as regras, a vitrine e a experiência pertencem 100% à marca.</p>
+                    </div>
+                    <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="infinity" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Máquina de Conversão 24/7</h4>
+                        <p class="text-slate-400 text-sm">O site trabalha enquanto a empresa está fechada, captando leads, agendando reuniões ou realizando vendas diretas.</p>
+                    </div>
+                    <div class="p-6 bg-slate-800/40 border border-slate-800 rounded-xl">
+                        <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Credibilidade Profissional</h4>
+                        <p class="text-slate-400 text-sm">Transmite confiança imediata. Clientes fecham contratos maiores e mais caros quando encontram uma estrutura digital impecável.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DENTRO DA SUA PÁGINA NA WEB -->
+            <div class="mb-20">
+                <h3 class="text-2xl font-bold text-white text-center mb-3">Dentro da sua página na web</h3>
+                <p class="text-slate-400 text-center max-w-2xl mx-auto mb-10">
+                    Um site imersivo vai além da estética estática: ele prende a atenção do visitante, cria uma narrativa fluida e gera sensações através da interatividade.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Experiência e Design -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-white mb-5">Experiência e Design</h4>
+                        <ul class="space-y-4 text-slate-300 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="palette" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Design Exclusivo e Autoral:</span> layout desenvolvido sob medida para a identidade visual da marca, sem aparência de template genérico.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Micro-interações e Animações Fluidas:</span> efeitos ao passar o mouse, transições suaves entre páginas e elementos que ganham vida ao rolar a tela (scroll-driven) e paralaxe.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Responsividade Total:</span> adaptação perfeita para qualquer dispositivo (smartphones, tablets, notebooks e monitores ultrawide).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="gauge" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Carregamento Ultra-rápido:</span> otimização de imagens, scripts e códigos para garantir que a experiência imersiva não sacrifique a velocidade.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="layers" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Arquitetura Escalável:</span> código limpo e moderno, preparado para o negócio crescer sem precisar refazer o site do zero.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="book-open" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Narrativa Visual (Storytelling):</span> a disposição do conteúdo guia o olhar do visitante em uma jornada contínua, mantendo o engajamento do topo até o fim da página.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Otimização & Conversão -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-white mb-5">Otimização & Conversão</h4>
+                        <ul class="space-y-4 text-slate-300 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="search" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">SEO On-Page Avançado:</span> estruturação técnica para que o Google encontre, entenda e indexe o site nas primeiras páginas de busca.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="pen-tool" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Copywriting Estrategicamente Posicionado:</span> hierarquia de textos pensada para direcionar a leitura e instigar a ação.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="mouse-pointer-click" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Chamadas para Ação (CTAs) Inteligentes:</span> botões fixos, formulários integrados e links diretos para o WhatsApp estrategicamente localizados.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="lock" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Segurança e Conformidade:</span> certificado SSL (HTTPS), proteção contra ataques básicos e conformidade com a LGPD (banner de cookies e política de privacidade).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANUTENÇÃO E ALTERAÇÕES CONTÍNUAS -->
+            <div class="mb-20">
+                <h3 class="text-2xl font-bold text-white text-center mb-3">Serviço de Manutenção e Alterações Contínuas</h3>
+                <p class="text-slate-400 text-center max-w-2xl mx-auto mb-10">
+                    O site não é entregue e esquecido: ele continua acompanhado para se manter seguro, no ar e alinhado ao crescimento do seu negócio.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Manutenção Técnica -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-white mb-5">Manutenção Técnica</h4>
+                        <ul class="space-y-4 text-slate-300 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="shield" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Atualizações de Segurança:</span> atualizações periódicas de plugins, CMS, temas e bibliotecas para evitar vulnerabilidades de invasão.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="database" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Backups Recorrentes:</span> cópias de segurança diárias ou semanais salvas na nuvem para restauração imediata em caso de falha.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="activity" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Monitoramento de Uptime e Desempenho:</span> checagem contínua para garantir que o site nunca fique fora do ar e mantenha a velocidade inicial.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="bug" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Correção de Bugs:</span> ajustes de compatibilidade com novas versões de navegadores e sistemas operacionais de celulares.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Suporte de Alterações -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-white mb-5">Suporte de Alterações (Evolução Contínua)</h4>
+                        <ul class="space-y-4 text-slate-300 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Atualização de Conteúdos:</span> troca de banners, inserção de novos produtos/serviços, alteração de preços ou atualização da equipe.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><span class="text-white font-medium">Melhorias de Conversão (CRO):</span> testes e pequenos ajustes de layout com base no comportamento real dos usuários.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD DE PREÇO -->
+            <div class="electric-card p-8 sm:p-10 shadow-2xl shadow-cyan-500/10 max-w-lg mx-auto">
+
+                <!-- Badge no topo do card -->
+                <div class="absolute -top-4 left-12 transform -translate-x-12 bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-md">
+                    Condições Exclusivas
+                </div>
+
+                <div class="text-center border-b border-slate-700/60 pb-8">
+                    <h3 class="text-lg font-medium text-slate-300">Criação & Desenvolvimento Completo</h3>
+                    <p class="mt-4 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        Faça uma cotação agora mesmo
+                    </p>
+                    <p class="text-slate-400 text-sm mt-2">Com condições de pagamento exclusivas para o seu projeto.</p>
+                </div>
+
+                <!-- CONDIÇÕES DE PAGAMENTO (Segurança para o cliente) -->
+                <div class="mt-8 space-y-4">
+                    <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-wider text-center">Forma de Pagamento Facilitada</h4>
+
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/50 flex items-start space-x-3">
+                        <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-400 mt-0.5">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">50% de Sinal no Início</p>
+                            <p class="text-xs text-slate-400">Garante o início imediato do desenvolvimento do seu projeto.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/50 flex items-start space-x-3">
+                        <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-400 mt-0.5">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">50% Só com o Site no Ar</p>
+                            <p class="text-xs text-slate-400">Você só paga o restante após aprovar o resultado final e o site ser publicado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTÃO DE AÇÃO -->
+                <div class="mt-8">
+                    <a href="https://wa.me/5511991799318?text=Olá!%20Quero%20fazer%20uma%20cotação%20com%20condições%20de%20pagamento%20exclusivas%20para%20criar%20meu%20site." target="_blank" class="btn-neon w-full flex items-center justify-center px-6 py-4 border border-transparent text-base font-bold rounded-xl text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-500/20 transition-all">
+                        Faça Sua Cotação Agora
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE URGÊNCIA E EXCLUSIVIDADE -->
+    <section class="py-12 bg-slate-950 border-y border-slate-800 relative overflow-hidden">
+        <!-- Efeito de brilho ao fundo -->
+        <div class="absolute top-12 left-12 -translate-x-12 -translate-y-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 px-4 py-1.5 rounded-full mb-6">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-400 animate-pulse"></i>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Atenção ao Prazo</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+                Apenas <span class="text-amber-400 underline decoration-amber-500/50">4 Projetos</span> Por Mês
+            </h3>
+
+            <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base mb-8">
+                Para garantir a entrega ultra-rápida em até 7 dias e o suporte individual que seu negócio merece, mantenho uma agenda reduzida de novos clientes.
+            </p>
+
+            <!-- CONTADOR VISUAL DE VAGAS -->
+            <div class="inline-grid grid-cols-2 gap-4 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 shadow-xl mb-8">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                    <span class="block text-3xl font-black text-slate-500 line-through">04</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Total do Mês</span>
+                </div>
+                <div class="bg-emerald-950/40 p-4 rounded-xl border border-emerald-500/30">
+                    <span class="block text-3xl font-black text-emerald-400 animate-bounce">02</span>
+                    <span class="text-xs text-emerald-300 uppercase tracking-wider font-semibold">Restantes</span>
+                </div>
+            </div>
+
+            <div>
+                <a href="https://wa.me/5511991799318?text=Olá!%20Quero%20garantir%20uma%20das%20últimas%20vagas%20do%20mês%20para%20meu%20site." target="_blank" class="btn-neon inline-flex items-center px-8 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition-all shadow-lg shadow-amber-500/10">
+                    <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>
+                    Garantir Minha Vaga Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA FINAL / CTA -->
+    <section id="contato" class="py-20 bg-gradient-to-b from-slate-900 to-emerald-950/40 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Pronto para levar seu negócio para o próximo nível?</h2>
+            <p class="mt-4 text-lg text-slate-300">
+                Não perca mais vendas por não ter uma presença digital profissional. Vamos conversar sobre o seu projeto hoje mesmo!
+            </p>
+            <div class="mt-8">
+                <a href="https://wa.me/5511991799318?text=Olá!%20Quero%20fazer%20um%20orçamento%20sem%20compromisso." target="_blank" class="inline-flex items-center px-8 py-4 text-lg font-semibold rounded-xl text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-xl shadow-emerald-500/20 transition-all transform hover:-translate-y-1">
+                    <i data-lucide="message-circle" class="w-6 h-6 mr-3"></i>
+                    Falar pelo WhatsApp Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-slate-950 border-t border-slate-800/80 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Carrasco WEB. Todos os direitos reservados.</p>
+            <div class="mt-3 flex items-center justify-center gap-4">
+                <a href="https://carrascoweb.com.br" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-emerald-400 transition-colors">
+                    <img src="assets/logo-carrasco-web.jpg" alt="Logotipo Carrasco WEB" class="w-4 h-4 rounded-full">
+                    carrascoweb.com.br
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="https://www.instagram.com/carrascoweb_/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-emerald-400 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="igGradientFooter" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#f09433" />
+                                <stop offset="25%" stop-color="#e6683c" />
+                                <stop offset="50%" stop-color="#dc2743" />
+                                <stop offset="75%" stop-color="#cc2366" />
+                                <stop offset="100%" stop-color="#bc1888" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#igGradientFooter)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.073 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.897 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.897-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.645-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                    </svg>
+                    @carrascoweb_
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="mailto:carrascoweb1@gmail.com" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-emerald-400 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.955.5175-1.82 1.318-2.294A2.05 2.05 0 0 1 3.545 3.32L12 9.548l8.455-6.228a2.05 2.05 0 0 1 2.227-.157A2.632 2.632 0 0 1 24 5.457z"/>
+                    </svg>
+                    carrascoweb1@gmail.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX (ampliar foto) -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4 cursor-zoom-out">
+        <button type="button" onclick="closeLightbox()" aria-label="Fechar" class="absolute top-5 right-5 text-slate-300 hover:text-white">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Foto ampliada" class="max-w-full max-h-full rounded-xl border border-slate-700 object-contain">
+    </div>
+
+    <!-- Script para carregar os ícones do Lucide -->
+    <script>
+        lucide.createIcons();
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+    </script>
+
+    <!-- Script dos raios animados (margens + fundo interno) -->
+    <script>
+    (function() {
+        // CORES COMUNS (Amarelo Metálico & Dourado)
+        const color = '#fbbf24';        // Amarelo Metálico
+        const glowColor = '#f59e0b';    // Brilho Dourado
+        const sparkColor = '#fef08a';   // Faísca Claro
+
+        // --- 1. RAIOS DAS MARGENS LATERAIS ---
+        function createMarginLightning(canvasId, isRightSide) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function drawLightning() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (Math.random() < 0.3) {
+                    const startX = isRightSide ? canvas.width : 0;
+                    let currentX = startX;
+                    let currentY = Math.random() * (canvas.height * 0.8);
+
+                    const segmentCount = 10 + Math.floor(Math.random() * 8);
+                    const segmentHeight = (canvas.height - currentY) / segmentCount;
+
+                    ctx.beginPath();
+                    ctx.moveTo(currentX, currentY);
+
+                    for (let i = 0; i < segmentCount; i++) {
+                        currentY += segmentHeight;
+                        const offsetX = (Math.random() - 0.5) * 35;
+                        currentX = startX + (isRightSide ? -Math.abs(offsetX) : Math.abs(offsetX));
+                        ctx.lineTo(currentX, currentY);
+                    }
+
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 1.5 + Math.random() * 1.5;
+                    ctx.shadowColor = glowColor;
+                    ctx.shadowBlur = 18;
+                    ctx.stroke();
+
+                    if (Math.random() < 0.4) {
+                        ctx.beginPath();
+                        ctx.moveTo(currentX, currentY);
+                        ctx.lineTo(currentX + (isRightSide ? -20 : 20), currentY + (Math.random() * 30 - 15));
+                        ctx.strokeStyle = sparkColor;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+
+                setTimeout(() => {
+                    requestAnimationFrame(drawLightning);
+                }, 60 + Math.random() * 100);
+            }
+
+            drawLightning();
+        }
+
+        // --- 2. RAIOS INTERNOS DE FUNDO (INTERVALO LONGO) ---
+        function createBackgroundLightning() {
+            const canvas = document.getElementById('ray-bg');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function triggerBgLightning() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                let startX = Math.random() * canvas.width;
+                let currentX = startX;
+                let currentY = 0;
+
+                const segments = 14 + Math.floor(Math.random() * 6);
+                const segmentHeight = canvas.height / segments;
+
+                ctx.beginPath();
+                ctx.moveTo(startX, currentY);
+
+                for (let i = 0; i < segments; i++) {
+                    currentY += segmentHeight;
+                    const offsetX = (Math.random() - 0.5) * 90;
+                    currentX += offsetX;
+                    ctx.lineTo(currentX, currentY);
+                }
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.2 + Math.random() * 1.0;
+                ctx.shadowColor = glowColor;
+                ctx.shadowBlur = 15;
+                ctx.stroke();
+
+                // Desaparece rápido após o clarão (100ms)
+                setTimeout(() => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }, 100);
+
+                // INTERVALO LONGO: Próximo raio de fundo entre 5 e 10 segundos
+                const nextDelay = 5000 + Math.random() * 5000;
+                setTimeout(triggerBgLightning, nextDelay);
+            }
+
+            // Primeiro disparo após 3 segundos do carregamento
+            setTimeout(triggerBgLightning, 3000);
+        }
+
+        // Inicializa todos os efeitos
+        createMarginLightning('ray-left', false);
+        createMarginLightning('ray-right', true);
+        createBackgroundLightning();
+    })();
+    </script>
+</body>
+</html>

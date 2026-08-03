@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"/c/Users/Guilherme/Desktop/Projetos IA/guidevweb/assets\" && cp \"/c/Users/Guilherme/Downloads/WhatsApp Image 2026-08-01 at 09.55.34.jpeg\" \"/c/Users/Guilherme/Desktop/Projetos IA/guidevweb/assets/guilherme-carrasco.jpg\" && ls -la \"/c/Users/Guilherme/Desktop/Projetos IA/guidevweb/assets\")",
+      "PowerShell(Start-Process \"c:\\\\Users\\\\Guilherme\\\\Desktop\\\\Projetos IA\\\\guidevweb\\\\index.html\")",
+      "Bash(node -e ' *)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Guilherme\\Downloads"
+    ]
+  }
+}
